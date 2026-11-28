@@ -1,0 +1,23 @@
+# This repository is public.
+
+# Benchmark files stay local (course convention); data/SOURCES.md records URLs and checksums.
+data/raw/
+
+# Draft paper and presentation are kept outside the repository.
+paper/
+
+# Python build/cache artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# Notebooks / editors / OS
+.ipynb_checkpoints/
+.vscode/
+.DS_Store
+
+# Notebook reruns (the committed results stay in results/)
+runs/

@@ -1,0 +1,9 @@
+# Minimum versions. After installing, record the exact versions used:
+#   pip freeze > requirements-lock.txt
+numpy>=1.26
+scipy>=1.11        # HiGHS for the generalized-flow LP checks
+numba>=0.59        # compiled M2 dynamic programs and policy simulator
+matplotlib>=3.8
+pandas>=2.1        # tables in the notebook
+pytest>=8.0
+# gurobipy is optional: one extra LP cross-check runs when it is installed.

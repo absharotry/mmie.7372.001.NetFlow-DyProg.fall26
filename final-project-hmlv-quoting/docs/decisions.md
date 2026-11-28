@@ -1,0 +1,43 @@
+# Modeling decisions
+
+Each entry: what was decided, and why. Dates are when the author approved it.
+
+## Problem and objective
+
+- One job at a time; the quote is a route (machine and operator level per step). Objective: the
+  expected cost of one good part. With a due date, add $50 per late hour (penalty version) or require
+  90% on time (service version). (Nov 16)
+- An attempt passes with probability r; a failure is reworked with probability rho = 0.7 (same option,
+  run only, no new setup) or scraps the part, which restarts the job at step 1 with new material. (Nov 16)
+- Expected cost of a route = A / P + CAM (Proposition 1). CAM programs are paid once per step. (Nov 27)
+
+## Parameters (calibration C, scenarios A and B for sensitivity)
+
+- Operator levels novice / experienced / expert: first-pass success 0.88 / 0.94 / 0.98, speed
+  1.2 / 1.0 / 0.8, run-time CV 0.3 / 0.2 / 0.1, mean wait 0 / 1 / 4 h, shadow price on skilled hours
+  0 / 20 / 60 $/h. Novices do not run premium machines. (Nov 27)
+- Scenario A (lower quality): success 0.85 / 0.92 / 0.97, rho = 0.6. Scenario B (higher quality):
+  0.90 / 0.95 / 0.98, rho = 0.8. (Nov 27)
+- Missing tools (20% per step and machine) are ordered at release and arrive 24-72 h later; a step on
+  that machine cannot start before then. (Nov 27; replaced "wait at first use", which made restarts
+  depend on history)
+- Due dates at 1.1, 1.3 and 1.5 x the expected time of the fastest route. (Nov 16)
+
+## Methods
+
+- M0: shortest path on averages. M1: Dinkelbach sweeps for min A / P, then exact label-setting for
+  A / P + CAM. Cross-checked against brute force and the generalized-flow LP (HiGHS; Gurobi optional).
+- M2: backward DP over 0.25 h time buckets; exact because every attempt advances time. Past the due
+  date and the last tool arrival the value is linear in time and comes from a time-free DP. The service
+  version uses Lagrangian bisection on a price per late job.
+- One approximation in M2: a restart may move an already reached step to another machine without
+  paying CAM again. The simulator charges it; the effect is at most 1.6% (mean 0.08%).
+- Results are means over jobs with bootstrap 95% intervals; due-date results come from 4,000 simulated
+  runs per policy and job.
+
+## Reproducibility note
+
+The committed result files were produced before the simulation seed was fixed (they used Python's
+per-session string hash of the job name). Closed-form costs (Table I) are exact; simulated values
+will differ from a rerun only by simulation noise. Reruns now use `zlib.crc32(job name)` and repeat
+exactly.
