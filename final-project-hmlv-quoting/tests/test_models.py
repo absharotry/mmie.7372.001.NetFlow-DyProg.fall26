@@ -28,10 +28,10 @@ def _exact_checks(jobs, limit):
         if bf:
             assert abs(bf[0] - m1["lam"]) / bf[0] < 1e-9
             assert abs(bf[1] - m1["total"]) / bf[1] < 1e-9
-        lp = genflow_lp(j, "highs")
+        lp = genflow_lp(j)
         assert abs(lp["value"] - m1["lam"]) / m1["lam"] < 1e-7
         assert all(len(u) == 1 for u in lp["used"])
-        y = np.array(list(genflow_lp(j, "highs", node_cost="c_avg", gains=False)["y"].values()))
+        y = np.array(list(genflow_lp(j, node_cost="c_avg", gains=False)["y"].values()))
         assert not np.any((y > 1e-7) & (y < 1 - 1e-7))
 
 
@@ -42,9 +42,3 @@ def test_exact_tiny(tiny_jobs):
 def test_exact_core(core_jobs):
     _exact_checks(core_jobs, limit=20_000)
 
-
-def test_gurobi_lp(tiny_jobs):
-    pytest.importorskip("gurobipy")
-    for j in tiny_jobs:
-        g = genflow_lp(j, "gurobi")
-        assert abs(g["value"] - solve_m1(j)["lam"]) / g["value"] < 1e-7

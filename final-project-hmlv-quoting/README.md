@@ -10,8 +10,8 @@ that route exactly with network flows and adds a due date.
 | Model | What it assumes | Network form and method |
 |---|---|---|
 | M0, averages | Every failure is reworked; no scrap | Shortest path; its LP is totally unimodular |
-| M1, exact cost | Rework and scrap at random | Generalized min-cost flow (AMO Ch. 15) whose optimum is one route; Dinkelbach and label-setting |
-| M2, due date | Also random times; retry or switch after a failure | DP on a time-expanded network; Lagrangian bisection for an on-time target (AMO Ch. 16) |
+| M1, exact cost | Rework and scrap at random | Generalized min-cost flow whose optimum is one route; Dinkelbach and label-setting |
+| M2, due date | Also random times; retry or switch after a failure | DP on a time-expanded network; Lagrangian bisection for an on-time target |
 
 ## Results (344 jobs, default shop)
 
@@ -29,6 +29,58 @@ results in [results/](results).
 19 FJSPLib instances (Brandimarte mk01-mk15, Kacem 1-4), downloaded at run time and checked
 against SHA-256; see [data/SOURCES.md](data/SOURCES.md). Everything else is generated with a seed
 per instance from `src/hmlv/registry.py`.
+
+## Shops: machines and operators
+
+Each instance gives the machines (4-15 in use, 164 in all) and the machines eligible for each step.
+Machines are ranked by speed and split into thirds; each machine's rate is drawn from its tier's range.
+
+| Tier | Machines in use | Rate ($/h) | Setup (h) | Operator attends | CAM |
+|---|---|---|---|---|---|
+| Premium CNC | 62 | 90-130 | 1.5 | 30% of run | yes |
+| Standard CNC | 54 | 45-70 | 1.0 | 30% of run | yes |
+| Manual | 48 | 25-40 | 0.5 | whole run | no |
+
+| Operator level | Wage ($/h) | Charge on skilled hours ($/h) | First-pass success (A / C / B) | Speed | Mean wait (h) |
+|---|---|---|---|---|---|
+| Novice | 30 | 0 | 0.85 / 0.88 / 0.90 | 1.2 | 0 |
+| Experienced | 38 | 20 | 0.92 / 0.94 / 0.95 | 1.0 | 1 |
+| Expert | 50 | 60 | 0.97 / 0.98 / 0.98 | 0.8 | 4 |
+
+Speed scales setup and attended time. Novices do not run premium machines, so a step has 3 options
+per standard or manual machine and 2 per premium machine (8.1 per step on average).
+
+Operators are skill levels, not a headcount. Each job is quoted alone, so an operator of the chosen
+level is assumed available after a random wait, and the charge on skilled hours stands in for other
+jobs competing for the same people. Quoting many jobs against a fixed crew is the next step.
+
+<details>
+<summary>Machines per instance</summary>
+
+| Instance | Jobs | Machines (declared / in use) | Premium | Standard | Manual |
+|---|---|---|---|---|---|
+| mk01 | 10 | 6 / 6 | 2 | 2 | 2 |
+| mk02 | 10 | 6 / 6 | 2 | 2 | 2 |
+| mk03 | 15 | 8 / 8 | 3 | 3 | 2 |
+| mk04 | 15 | 8 / 8 | 3 | 3 | 2 |
+| mk05 | 15 | 4 / 4 | 2 | 1 | 1 |
+| mk06 | 10 | 15 / 10 | 4 | 3 | 3 |
+| mk07 | 20 | 5 / 5 | 2 | 2 | 1 |
+| mk08 | 20 | 10 / 9 | 3 | 3 | 3 |
+| mk09 | 20 | 10 / 10 | 4 | 3 | 3 |
+| mk10 | 20 | 15 / 11 | 4 | 4 | 3 |
+| mk11 | 30 | 5 / 5 | 2 | 2 | 1 |
+| mk12 | 30 | 10 / 10 | 4 | 3 | 3 |
+| mk13 | 30 | 10 / 10 | 4 | 3 | 3 |
+| mk14 | 30 | 15 / 15 | 5 | 5 | 5 |
+| mk15 | 30 | 15 / 15 | 5 | 5 | 5 |
+| kacem1 | 4 | 5 / 5 | 2 | 2 | 1 |
+| kacem2 | 10 | 7 / 7 | 3 | 2 | 2 |
+| kacem3 | 10 | 10 / 10 | 4 | 3 | 3 |
+| kacem4 | 15 | 10 / 10 | 4 | 3 | 3 |
+| **Total** | **344** | **174 / 164** | **62** | **54** | **48** |
+
+</details>
 
 ## Setup and runs
 

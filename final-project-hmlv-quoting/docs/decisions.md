@@ -13,6 +13,15 @@ Each entry: what was decided, and why. Dates are when the author approved it.
 
 ## Parameters (calibration C, scenarios A and B for sensitivity)
 
+- Machine tiers: each instance's machines are ranked by median relative processing time and split
+  into thirds: premium CNC ($90-130/h, 1.5 h setup), standard CNC ($45-70/h, 1.0 h) and manual
+  ($25-40/h, 0.5 h). The operator attends 30% of a CNC run and all of a manual run; only CNC options
+  need CAM. 164 machines are in use (4-15 per instance); counts per instance are in the README.
+- Operators are skill levels, not a headcount: each job is quoted alone, so an operator of the chosen
+  level is assumed available after a random wait, and the shadow price on skilled hours stands in for
+  competition from other jobs. A fixed crew needs many jobs at once (multicommodity flow), left for
+  later. (recorded Nov 28)
+
 - Operator levels novice / experienced / expert: first-pass success 0.88 / 0.94 / 0.98, speed
   1.2 / 1.0 / 0.8, run-time CV 0.3 / 0.2 / 0.1, mean wait 0 / 1 / 4 h, shadow price on skilled hours
   0 / 20 / 60 $/h. Novices do not run premium machines. (Nov 27)
@@ -26,7 +35,7 @@ Each entry: what was decided, and why. Dates are when the author approved it.
 ## Methods
 
 - M0: shortest path on averages. M1: Dinkelbach sweeps for min A / P, then exact label-setting for
-  A / P + CAM. Cross-checked against brute force and the generalized-flow LP (HiGHS; Gurobi optional).
+  A / P + CAM. Cross-checked against brute force and the generalized-flow LP (HiGHS).
 - M2: backward DP over 0.25 h time buckets; exact because every attempt advances time. Past the due
   date and the last tool arrival the value is linear in time and comes from a time-free DP. The service
   version uses Lagrangian bisection on a price per late job.
