@@ -10,8 +10,8 @@ that route exactly with network flows and adds a due date.
 | Model | What it assumes | Network form and method |
 |---|---|---|
 | M0, averages | Every failure is reworked; no scrap | Shortest path; its LP is totally unimodular |
-| M1, exact cost | Rework and scrap at random | Generalized min-cost flow (AMO Ch. 15) whose optimum is one route; Dinkelbach and label-setting |
-| M2, due date | Also random times; retry or switch after a failure | DP on a time-expanded network; Lagrangian bisection for an on-time target (AMO Ch. 16) |
+| M1, exact cost | Rework and scrap at random | Generalized min-cost flow whose optimum is one route; Dinkelbach and label-setting |
+| M2, due date | Also random times; retry or switch after a failure | DP on a time-expanded network; Lagrangian bisection for an on-time target |
 
 ## Results (344 jobs, default shop)
 
