@@ -35,7 +35,7 @@ Each entry: what was decided, and why. Dates are when the author approved it.
 ## Methods
 
 - M0: shortest path on averages. M1: Dinkelbach sweeps for min A / P, then exact label-setting for
-  A / P + CAM. Cross-checked against brute force and the generalized-flow LP (HiGHS; Gurobi optional).
+  A / P + CAM. Cross-checked against brute force and the generalized-flow LP (HiGHS).
 - M2: backward DP over 0.25 h time buckets; exact because every attempt advances time. Past the due
   date and the last tool arrival the value is linear in time and comes from a time-free DP. The service
   version uses Lagrangian bisection on a price per late job.
