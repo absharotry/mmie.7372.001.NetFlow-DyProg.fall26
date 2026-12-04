@@ -24,8 +24,10 @@ def simulate(job, first, restart, n=10_000, seed=0):
     cv, wait_mean, tool, cam, r = f("cv"), f("wait_mean"), f("tool_wait"), f("cam_cost"), f("r")
     mach = np.array([o.machine for o in U]); lev = np.array([par["levels"].index(o.level) for o in U])
     rate = run_c / run_h
+    lab_share = f("labor_run_h") / run_h
 
     cost = np.full(n, job.material); time = np.zeros(n)
+    hours = np.zeros((len(par["levels"]), n))  # operator hours by level
     k = np.zeros(n, int); start = np.ones(n, int); prev = np.full(n, -1)
     done = np.zeros(n, bool)
     programmed = np.zeros((len(U), n), bool)
@@ -51,6 +53,7 @@ def simulate(job, first, restart, n=10_000, seed=0):
         cost[a] += np.where(new_cam, cam[opt], 0.0); programmed[opt[new_cam], a[new_cam]] = True
         sf =np.where(same_m, 1 - par["same_machine_setup_saving"], 1.0)
         time[a] += sf * setup_h[opt]; cost[a] += sf * setup_c[opt]
+        hours[lev[opt], a] += sf * setup_h[opt]
         in_visit = np.ones(len(a), bool); first_attempt = np.ones(len(a), bool)
         passed = np.zeros(len(a), bool); scrapped = np.zeros(len(a), bool)
         while in_visit.any():
@@ -59,6 +62,7 @@ def simulate(job, first, restart, n=10_000, seed=0):
             length = np.where(first_attempt[b], 1.0, beta)
             dur = length * _lognormal(rng, run_h[ob], cv[ob], len(b))
             time[a[b]] += dur; cost[a[b]] += dur * rate[ob]
+            hours[lev[ob], a[b]] += dur * lab_share[ob]
             u = rng.random(len(b))
             ok = u < r[ob]
             rework = ~ok & (rng.random(len(b)) < rho)
@@ -70,7 +74,8 @@ def simulate(job, first, restart, n=10_000, seed=0):
         k[pa] += 1; prev[pa] = opt[passed]
         done[pa[k[pa] == job.K]] = True
         k[sa] = 0; prev[sa] = -1; start[sa] += 1; cost[sa] += job.material
-    return {"cost": cost, "time": time, "starts": start}
+    return {"cost": cost, "time": time, "starts": start,
+            "hours": {l: hours[i] for i, l in enumerate(par["levels"])}}
 
 
 def summarize(sim, due=None):

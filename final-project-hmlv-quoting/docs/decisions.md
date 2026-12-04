@@ -44,6 +44,26 @@ Each entry: what was decided, and why. Dates are when the author approved it.
 - Results are means over jobs with bootstrap 95% intervals; due-date results come from 4,000 simulated
   runs per policy and job.
 
+## Many jobs at once (E5, multicommodity flow): add-on, not used in the final report
+
+- Each instance is one week of quote requests. Its jobs share the week's experienced and expert hours;
+  novice hours are not limited. Capacity is on expected operator hours per good part (setup and attended
+  run, rework and restarts included), not a schedule. (Dec 3)
+- Base costs drop the assumed $20/$60 charge on skilled hours; the price on those hours comes from the
+  batch LP. With a price y on hours, a route's cost is its zero-charge cost plus y times its hours, exactly,
+  so each job's pricing problem is M1 with the charge set to y. (Dec 3)
+- Capacity sweeps (approved Dec 3): A caps both levels at 100/75/50% of the hours the standalone quotes
+  ($20/$60) use; B caps expert hours only at 100/75/50/25/10% of what the jobs use when skilled hours are
+  free. With free hours no job uses experienced operators, so B leaves experienced hours uncapped. The 10%
+  point was added after 25% still gave expert prices well below $60.
+- Method: column generation. The master LP picks a mix of routes per job within the hours; Dinkelbach on
+  the repriced job proposes routes, and exact M1 confirms convergence and gives a Lagrangian lower bound.
+  An integer program over the routes found gives one route per job; its gap to the LP bound is reported.
+  Hours beyond capacity cost $10,000/h, which only flags caps that the routes found cannot meet.
+- At very tight caps (a fifth of normal use) the best one-route-per-job answer can use routes that are not
+  optimal at any prices, so the integer step may miss it or need overtime; the tests check this ordering.
+  A price is undefined when its cap is zero (sweep A on the Kacem instances, whose quotes use no experts).
+
 ## Reproducibility note
 
 The committed result files were produced before the simulation seed was fixed (they used Python's

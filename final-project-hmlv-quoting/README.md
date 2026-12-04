@@ -24,6 +24,20 @@ that route exactly with network flows and adds a due date.
 Details: [docs/decisions.md](docs/decisions.md); figures in [docs/figures](docs/figures); per-job
 results in [results/](results).
 
+## Add-on: many jobs sharing skilled hours (not used in the final report)
+
+This extension was built after the study and is not part of the final report or its results. It quotes
+all jobs of an instance together, as one week of requests, so their routes compete for the week's
+experienced and expert hours: a multicommodity flow with shared-capacity rows, solved by column generation
+with M1 as the pricing problem (`src/hmlv/mcf.py`, `tests/test_mcf.py`, experiment E5).
+
+- With exactly the skilled hours the standalone quotes use, the computed prices are $19.6 and $59.3 per hour,
+  matching the assumed $20 and $60; with half those hours they rise to $34 and $92.
+- If experienced hours are plentiful, the expert price stays at $13-36 per hour even with 10% of the expert
+  hours the jobs would use for free, so $60 fits only a shop short of both levels.
+- Scarce experts go to the last steps of the longest jobs; one route per job costs at most 0.61% over the LP
+  bound. Choices and limits are in [docs/decisions.md](docs/decisions.md).
+
 ## Data
 
 19 FJSPLib instances (Brandimarte mk01-mk15, Kacem 1-4), downloaded at run time and checked
@@ -95,6 +109,7 @@ python scripts/fetch_data.py                 # 19 files into data/raw/fjsp
 python -m pytest                             # about 5 min
 python scripts/run_experiments.py e2         # Table I, about 2 min per scenario
 python scripts/run_experiments.py e3         # Table II, about 20 min per scenario
+python scripts/run_experiments.py e5 --scenario C_default   # add-on, many jobs at once
 python scripts/summarize.py
 python scripts/make_figures.py
 ```
@@ -105,7 +120,8 @@ python scripts/make_figures.py
 | `src/hmlv/generator.py` | FJSPLib instance to job networks; fastest route and due dates |
 | `src/hmlv/models.py` | M0, Dinkelbach for min A/P, M1 label-setting, brute force, generalized-flow LP |
 | `src/hmlv/m2.py` | M2 penalty and service versions, policy simulator, mean-SD reliable route |
-| `src/hmlv/simulate.py` | Monte Carlo simulator for fixed routes |
+| `src/hmlv/simulate.py` | Monte Carlo simulator for fixed routes (cost, time, operator hours) |
+| `src/hmlv/mcf.py` | Add-on: many jobs sharing skilled hours (expected hours, repricing, column generation) |
 | `src/hmlv/experiments.py` | E2 and E3/E4 runners |
 | `src/hmlv/analysis.py`, `figures.py` | Tables with bootstrap intervals; Fig. 1 and Fig. 2 |
-| `tests/` | Exact agreement checks (brute force, LP, simulator, M2 reductions) |
+| `tests/` | Exact agreement checks (brute force, LP, simulator, Proposition 3 rate, M2 reductions, add-on) |
