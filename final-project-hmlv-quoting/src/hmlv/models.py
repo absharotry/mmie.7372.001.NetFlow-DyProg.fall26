@@ -139,8 +139,8 @@ def brute_force(job, limit=50_000):
     return best_lam, best_total
 
 
-def genflow_lp(job, backend="highs", node_cost="c_visit", gains=True):
-    """Generalized min-cost flow delivering one good part; F = starts, gain p at each node.
+def genflow_lp(job, node_cost="c_visit", gains=True):
+    """Generalized min-cost flow delivering one good part (HiGHS); F = starts, gain p at each node.
     gains=False, node_cost='c_avg' gives the M0 unit-flow LP."""
     L, K = job.layers, job.K
     nodes = [(k, i) for k in range(K) for i in range(len(L[k]))]
@@ -180,21 +180,11 @@ def genflow_lp(job, backend="highs", node_cost="c_visit", gains=True):
     n = len(var_names)
     import scipy.sparse as sp
     A = sp.csr_matrix((vals, (rows, cols)), shape=(r, n))
-    if backend == "gurobi":
-        import gurobipy as gp
-        m = gp.Model(); m.setParam("OutputFlag", 0)
-        x = m.addMVar(n, lb=0.0, obj=np.array(cost))
-        cons = m.addConstr(A @ x == np.array(rhs))
-        m.optimize()
-        if m.Status != 2:
-            return None
-        xs, duals, val = x.X, cons.Pi, m.ObjVal
-    else:
-        from scipy.optimize import linprog
-        res = linprog(cost, A_eq=A, b_eq=rhs, bounds=[(0, None)] * n, method="highs")
-        if res.status != 0:
-            return None
-        xs, duals, val = res.x, res.eqlin.marginals, res.fun
+    from scipy.optimize import linprog
+    res = linprog(cost, A_eq=A, b_eq=rhs, bounds=[(0, None)] * n, method="highs")
+    if res.status != 0:
+        return None
+    xs, duals, val = res.x, res.eqlin.marginals, res.fun
     used = [[i for i in range(len(L[k])) if xs[col[("y", k, i)]] > 1e-9] for k in range(K)]
     y = {(k, i): xs[col[("y", k, i)]] for (k, i) in nodes}
     return {"value": val, "used": used, "y": y, "n_vars": n, "n_cons": r, "duals": duals}

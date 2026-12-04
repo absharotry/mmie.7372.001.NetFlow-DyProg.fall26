@@ -60,3 +60,48 @@ def table2(scenario="C_default", results=RESULTS):
                          "solve_s": (float(np.median(d["m2p_solve_s"][s])), float(d["m2p_solve_s"][s].max()),
                                      float(np.median(d["m2s_solve_s"][s])), float(d["m2s_solve_s"][s].max()))}
     return out
+
+
+def table3(scenario="C_default", results=RESULTS):
+    """E5 by sweep and capacity share: computed prices, cost over unlimited hours, overbooking by the
+    standalone quotes, gap of one route per job, split jobs and run time. Means over instances."""
+    rows = list(csv.DictReader(open(Path(results) / f"e5_batch_{scenario}.csv")))
+    out = {}
+    for sweep in ("A", "B"):
+        for share in sorted({float(r["share"]) for r in rows if r["sweep"] == sweep}, reverse=True):
+            g = [r for r in rows if r["sweep"] == sweep and float(r["share"]) == share]
+            col = lambda k: np.array([float(r[k]) for r in g])
+            px, pe = col("price_experienced"), col("price_expert")
+            out[(sweep, share)] = {
+                "instances": len(g),
+                "price_experienced": ci(px[~np.isnan(px)]), "price_expert": ci(pe[~np.isnan(pe)]),
+                "price_expert_range": (float(np.nanmin(pe)), float(np.nanmax(pe))),
+                "cost_over_free": ci(col("ip") / col("free_cost") - 1),
+                "alone_over_cap": ci(col("alone_expert") / col("cap_expert")) if sweep == "B" else None,
+                "gap_mean": float(col("gap").mean()), "gap_max": float(col("gap").max()),
+                "split_jobs": int(col("split_jobs").sum()), "jobs": int(col("jobs").sum()),
+                "overtime_max": float(col("overtime").max()),
+                "seconds_median": float(np.median(col("seconds"))), "seconds_max": float(col("seconds").max())}
+    return out
+
+
+def expert_placement(scenario="C_default", results=RESULTS):
+    """Share of steps run by experts, by position in the job (fifths) and, in the last third, by job length."""
+    rows = list(csv.DictReader(open(Path(results) / f"e5_routes_{scenario}.csv")))
+    out = {}
+    for key in sorted({(r["sweep"], r["share"]) for r in rows}):
+        g = [r for r in rows if (r["sweep"], r["share"]) == key]
+        n, e = np.zeros(5), np.zeros(5)
+        last = {}
+        for r in g:
+            K, lv = int(r["steps"]), r["levels"]
+            for k, c in enumerate(lv):
+                q = min(4, 5 * k // K)
+                n[q] += 1
+                e[q] += c == "E"
+            grp = "2-5" if K <= 5 else ("6-10" if K <= 10 else "11-15")
+            t = max(1, K // 3)
+            a, b = last.get(grp, (0, 0))
+            last[grp] = (a + lv[-t:].count("E"), b + t)
+        out[key] = {"by_fifth": (e / n).tolist(), "last_third_by_length": {k: a / b for k, (a, b) in last.items()}}
+    return out

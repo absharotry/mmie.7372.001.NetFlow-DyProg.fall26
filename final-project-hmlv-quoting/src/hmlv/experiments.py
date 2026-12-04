@@ -131,3 +131,73 @@ def run_e3(scenario="C_default", delta=0.25, n_sim=4000, instances=None, out=RES
     if verbose:
         print(f"E3 {scenario}: {len(rows)} rows in {time.time() - t0:.0f}s -> {rel(path)}")
     return path
+
+
+SWEEP_A = (1.0, 0.75, 0.5)        # share of the skilled hours the standalone quotes use
+SWEEP_B = (1.0, 0.75, 0.5, 0.25, 0.1)  # share of the expert hours the jobs use when skilled hours are free
+ASSUMED = {"experienced": 20.0, "expert": 60.0}
+
+
+def _price_or_nan(s, caps, level):
+    """Price on a level's hours; undefined (NaN) when its cap is zero, since any price above the gain from one hour fits."""
+    if level not in caps:
+        return 0.0
+    return float(s["prices"][level]) if caps[level] > 1e-9 else float("nan")
+
+
+def run_e5(scenario="C_default", instances=None, out=RESULTS, verbose=True):
+    """Each instance as one week of quotes sharing skilled hours (column generation).
+    Sweep A caps experienced and expert hours at a share of what the standalone quotes ($20/$60) use;
+    sweep B caps expert hours only, at a share of what the jobs use when skilled hours are free."""
+    from . import mcf
+    par = mcf.base_params(**SCENARIOS[scenario])
+    runs, jobs_rows, t0 = [], [], time.time()
+    levels_code = {"novice": "N", "experienced": "X", "expert": "E"}
+
+    def route_of(j, prices):
+        jy = mcf.reprice(j, prices)
+        return mcf.route_index(jy, solve_m1(jy)["route"])
+
+    for path in core_paths(instances):
+        inst, jobs, _ = build_instance(path, par)
+        alone = [route_of(j, ASSUMED) for j in jobs]
+        free = [route_of(j, {}) for j in jobs]
+        hours = lambda routes: {l: sum(mcf.route_hours(j, mcf.route_at(j, r))[l] for j, r in zip(jobs, routes))
+                                for l in mcf.SKILLED}
+        cash = lambda routes: sum(route_value(j, mcf.route_at(j, r)) for j, r in zip(jobs, routes))
+        use_alone, use_free = hours(alone), hours(free)
+        cases = [("A", f, {l: f * use_alone[l] for l in mcf.SKILLED}) for f in SWEEP_A]
+        cases += [("B", f, {"expert": f * use_free["expert"]}) for f in SWEEP_B]
+
+        def job_rows(sweep, f, routes):
+            for j, r in zip(jobs, routes):
+                lv = "".join(levels_code[o.level] for o in mcf.route_at(j, r))
+                jobs_rows.append(dict(instance=inst, sweep=sweep, share=f, job=j.name, steps=j.K, levels=lv))
+
+        job_rows("alone", None, alone)
+        job_rows("free", None, free)
+        for sweep, f, caps in cases:
+            s = mcf.solve_batch(jobs, caps, seeds=[ASSUMED])
+            row = dict(instance=inst, jobs=len(jobs), sweep=sweep, share=f,
+                       cap_experienced=caps.get("experienced", np.nan), cap_expert=caps["expert"],
+                       alone_experienced=use_alone["experienced"], alone_expert=use_alone["expert"],
+                       free_expert=use_free["expert"], alone_cost=cash(alone), free_cost=cash(free),
+                       lp=s["lp"], bound=s["bound"], ip=s["ip"], gap=(s["ip"] - s["lp"]) / s["lp"],
+                       price_experienced=_price_or_nan(s, caps, "experienced"), price_expert=_price_or_nan(s, caps, "expert"),
+                       used_experienced=hours(s["routes"])["experienced"],
+                       used_expert=hours(s["routes"])["expert"],
+                       overtime=float(max(s["ip_overtime"].max(), s["lp_overtime"].max())),
+                       split_jobs=s["split_jobs"], rounds=s["rounds"], exact_rounds=s["exact_rounds"],
+                       columns=s["columns"], mip_status=s["mip_status"], seconds=s["seconds"])
+            runs.append(row)
+            job_rows(sweep, f, s["routes"])
+            if verbose:
+                print(f"  {inst} {sweep} {f:4.2f}: prices X {row['price_experienced']:7.2f} E {row['price_expert']:7.2f}"
+                      f"  gap {row['gap']:.2%}  split {row['split_jobs']}  {s['seconds']:.0f}s", flush=True)
+    Path(out).mkdir(parents=True, exist_ok=True)
+    p1, p2 = Path(out) / f"e5_batch_{scenario}.csv", Path(out) / f"e5_routes_{scenario}.csv"
+    _write(runs, p1)
+    _write(jobs_rows, p2)
+    if verbose:
+        print(f"E5 {scenario}: {len(runs)} runs in {time.time() - t0:.0f}s -> {rel(p1)}, {rel(p2)}")
+    return p1
