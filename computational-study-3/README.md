@@ -6,7 +6,9 @@ instances. Every run goes to optimality with no time limit, and every result is 
 reduced-cost optimality conditions and against Google OR-Tools.
 
 **Notebook:** [CS3_MinCostFlow_SSP_vs_CapacityScaling_mac_run.ipynb](CS3_MinCostFlow_SSP_vs_CapacityScaling_mac_run.ipynb),
-the method, code, results and discussion, run on the final (Mac) results. The written report is added here when final.
+the method, code, results and discussion, run on the final (Mac) results.
+
+**Report:** [CS3 Report Successive Shortest Path vs. Capacity Scaling.pdf](report/CS3%20Report%20Successive%20Shortest%20Path%20vs.%20Capacity%20Scaling.pdf).
 
 ## Results
 
