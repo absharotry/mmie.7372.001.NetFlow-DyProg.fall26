@@ -7,7 +7,7 @@ projects by Abhimanyu Sharotry.
 |---|---|---|
 | [Computational Study 1](computational-study-1-apsp/) | All-pairs shortest paths: running Dijkstra from every node vs Floyd-Warshall, on five real networks | [report](computational-study-1-apsp/docs/comparison_report.md) |
 | [Computational Study 2](computational-study-2/) | Maximum flow: shortest augmenting path vs preflow-push, on 14 network datasets | [report notebook](computational-study-2/computational_study_2.ipynb) |
-| [Computational Study 3](computational-study-3/) | Minimum-cost flow: successive shortest path vs capacity scaling, on six DIMACS datasets | [analysis notebook (Mac run)](computational-study-3/CS3_MinCostFlow_SSP_vs_CapacityScaling_mac_run.ipynb) |
+| [Computational Study 3](computational-study-3/) | Minimum-cost flow: successive shortest path vs capacity scaling, on six DIMACS datasets | [report (PDF)](computational-study-3/report/CS3%20Report%20Successive%20Shortest%20Path%20vs.%20Capacity%20Scaling.pdf) |
 | [Final project](final-project-hmlv-quoting/) | Quoting high-mix, low-volume jobs under rework, scrap and due dates: generalized network flow and a time-expanded DP, on 344 benchmark jobs | [Colab notebook](final-project-hmlv-quoting/hmlv_quoting.ipynb) |
 
 ## Key findings

@@ -10,7 +10,7 @@ project's CLAUDE.md first.** It holds the working agreement, decisions and statu
 |---|---|---|
 | `computational-study-1-apsp/` | Computational Study 1: all-pairs shortest paths, n x Dijkstra vs Floyd-Warshall | in progress |
 | `computational-study-2/` | Computational Study 2: maximum flow, shortest augmenting path vs preflow-push | complete (report: Colab notebook) |
-| `computational-study-3/` | Computational Study 3: minimum-cost flow, successive shortest path vs capacity scaling | runs complete (Mac run, 36/36); Word report in progress |
+| `computational-study-3/` | Computational Study 3: minimum-cost flow, successive shortest path vs capacity scaling | complete (report: `report/` PDF; Mac run, 36/36) |
 | `final-project-hmlv-quoting/` | Final project: quoting HMLV jobs under rework, scrap and due dates (generalized flow, time-expanded DP) | models and experiments complete; presentation Dec 1 |
 
 ## Conventions for every project
