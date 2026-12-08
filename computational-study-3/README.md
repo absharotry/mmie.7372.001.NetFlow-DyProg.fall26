@@ -6,7 +6,7 @@ instances. Every run goes to optimality with no time limit, and every result is 
 reduced-cost optimality conditions and against Google OR-Tools.
 
 **Analysis:** [CS3_MinCostFlow_SSP_vs_CapacityScaling_mac_run.ipynb](CS3_MinCostFlow_SSP_vs_CapacityScaling_mac_run.ipynb),
-the notebook run on the final results (tables and figures). The written report is added here when final.
+the notebook run on the final (Mac) results, with the discussion. The written report is added here when final.
 
 ## Results
 
