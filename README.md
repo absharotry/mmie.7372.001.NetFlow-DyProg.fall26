@@ -16,6 +16,9 @@ projects by Abhimanyu Sharotry.
   cannot run on the two largest (its n x n table needs 36.5 and 101.7 GiB).
 - **Computational Study 2:** as taught, shortest augmenting path was faster on 10 of the 13 cases that
   carry flow; with each algorithm's standard speed-ups, preflow-push was faster on 9 of 13.
+- **Computational Study 3:** capacity scaling beat successive shortest path on five of six instances,
+  by up to 11.7× on `goto`, through shorter Dijkstra searches rather than fewer augmentations. On
+  `road` (unit capacities, U = 5) the artificial arcs of Assumption 9.4 made it 5.3× slower.
 - **Final project:** quoting from averages under-quotes a job by 15.6% because a late scrap wastes all
   upstream work; the exact quote is a generalized min-cost flow solved in milliseconds. With a due
   date, adapting each step to the time left lowers cost plus lateness by 17% against the cheapest

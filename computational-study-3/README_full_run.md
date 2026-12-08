@@ -1,7 +1,7 @@
 # Full run of Computational Study 3 (no time limits)
 
-`run_full_study.py` contains exactly the same algorithm code as the Colab notebook, plus a command-line driver
-for runs that take longer than a Colab session (mainly `vision`).
+`run_full_study.py` contains exactly the same algorithm code as the notebook and `mcf_core.py`, plus a
+command-line driver that runs the whole study in one process per algorithm.
 
 Install once:
 
@@ -26,7 +26,7 @@ To analyse the results, set the notebook's results folder to `full_run_results` 
 `CS3_RESULTS_DIR`, or edit `RESULTS_DIR`) and run all; it loads every `runs*.csv` it finds.
 
 ## The full run included here
-`full_run_results/` holds the run analysed in the notebook (2-vCPU Linux machine, Intel Xeon @ 2.1 GHz, 8 GB RAM,
-the SSP and CS processes in parallel). Every instance has 3 repetitions per algorithm, except SSP on `vision`,
+`full_run_results/` holds the earlier cloud run (2-vCPU Linux machine, Intel Xeon @ 2.1 GHz, 8 GB RAM,
+the SSP and CS processes in parallel), kept as a cross-check of the Mac run in `mac_run_results/`. Every instance has 3 repetitions per algorithm, except SSP on `vision`,
 which has one run of 9.2 h. Running the command again with `--results full_run_results --algorithms SSP`
 adds SSP repetitions 2 and 3 on `vision` (about 9 h each).

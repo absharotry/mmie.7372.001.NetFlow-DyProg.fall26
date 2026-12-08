@@ -4,10 +4,6 @@
 # vision.txt alone is 286 MB, over GitHub's 100 MB file limit.
 Data/*.txt
 
-# Older copies of the notebook, kept on the author's Mac only.
-previous_version_v1/
-Claude outputs/
-
 # Word lock files (the report is added when it is final).
 ~$*
 
