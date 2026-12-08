@@ -1,0 +1,70 @@
+=== lane1 started 2026-12-07 18:54:53 on Abhis-Air.ingram.txstate.edu
+2026-12-07 18:54:55  loaded grid5: n=2,027 m=4,050 (read 0.0 s, build 0.0 s)
+2026-12-07 18:54:55  start grid5 SSP rep 1
+2026-12-07 18:54:55  done  grid5 SSP rep 1: optimal in 0.1 s, 736 augmentations, objective 1,905,522,954, checks ok
+2026-12-07 18:54:55  start grid5 CS rep 1
+2026-12-07 18:54:55  done  grid5 CS rep 1: optimal in 0.0 s, 2,388 augmentations, objective 1,905,522,954, checks ok
+2026-12-07 18:54:55  start grid5 SSP rep 2
+2026-12-07 18:54:55  done  grid5 SSP rep 2: optimal in 0.1 s, 736 augmentations, objective 1,905,522,954, checks ok
+2026-12-07 18:54:55  start grid5 CS rep 2
+2026-12-07 18:54:55  done  grid5 CS rep 2: optimal in 0.0 s, 2,388 augmentations, objective 1,905,522,954, checks ok
+2026-12-07 18:54:55  start grid5 SSP rep 3
+2026-12-07 18:54:56  done  grid5 SSP rep 3: optimal in 0.1 s, 736 augmentations, objective 1,905,522,954, checks ok
+2026-12-07 18:54:56  start grid5 CS rep 3
+2026-12-07 18:54:56  done  grid5 CS rep 3: optimal in 0.0 s, 2,388 augmentations, objective 1,905,522,954, checks ok
+2026-12-07 18:54:56  loaded griden: n=1,025 m=8,200 (read 0.0 s, build 0.0 s)
+2026-12-07 18:54:56  start griden SSP rep 1
+2026-12-07 18:54:56  done  griden SSP rep 1: optimal in 0.1 s, 781 augmentations, objective 362,138,890, checks ok
+2026-12-07 18:54:56  start griden CS rep 1
+2026-12-07 18:54:56  done  griden CS rep 1: optimal in 0.1 s, 2,198 augmentations, objective 362,138,890, checks ok
+2026-12-07 18:54:56  start griden SSP rep 2
+2026-12-07 18:54:56  done  griden SSP rep 2: optimal in 0.1 s, 781 augmentations, objective 362,138,890, checks ok
+2026-12-07 18:54:56  start griden CS rep 2
+2026-12-07 18:54:56  done  griden CS rep 2: optimal in 0.1 s, 2,198 augmentations, objective 362,138,890, checks ok
+2026-12-07 18:54:56  start griden SSP rep 3
+2026-12-07 18:54:56  done  griden SSP rep 3: optimal in 0.1 s, 781 augmentations, objective 362,138,890, checks ok
+2026-12-07 18:54:56  start griden CS rep 3
+2026-12-07 18:54:56  done  griden CS rep 3: optimal in 0.1 s, 2,198 augmentations, objective 362,138,890, checks ok
+2026-12-07 18:54:56  loaded netgen3: n=2,048 m=16,384 (read 0.0 s, build 0.0 s)
+2026-12-07 18:54:56  start netgen3 SSP rep 1
+2026-12-07 18:54:56  done  netgen3 SSP rep 1: optimal in 0.0 s, 167 augmentations, objective 3,800,663, checks ok
+2026-12-07 18:54:56  start netgen3 CS rep 1
+2026-12-07 18:54:56  done  netgen3 CS rep 1: optimal in 0.0 s, 163 augmentations, objective 3,800,663, checks ok
+2026-12-07 18:54:56  start netgen3 SSP rep 2
+2026-12-07 18:54:56  done  netgen3 SSP rep 2: optimal in 0.0 s, 167 augmentations, objective 3,800,663, checks ok
+2026-12-07 18:54:56  start netgen3 CS rep 2
+2026-12-07 18:54:56  done  netgen3 CS rep 2: optimal in 0.0 s, 163 augmentations, objective 3,800,663, checks ok
+2026-12-07 18:54:56  start netgen3 SSP rep 3
+2026-12-07 18:54:56  done  netgen3 SSP rep 3: optimal in 0.0 s, 167 augmentations, objective 3,800,663, checks ok
+2026-12-07 18:54:56  start netgen3 CS rep 3
+2026-12-07 18:54:56  done  netgen3 CS rep 3: optimal in 0.0 s, 163 augmentations, objective 3,800,663, checks ok
+2026-12-07 18:54:57  loaded road: n=519,157 m=1,266,876 (read 0.2 s, build 0.3 s)
+2026-12-07 18:54:57  start road SSP rep 1
+2026-12-07 18:54:57  done  road SSP rep 1: optimal in 0.4 s, 138 augmentations, objective 10,525,305, checks ok
+2026-12-07 18:54:57  start road CS rep 1
+2026-12-07 18:55:00  done  road CS rep 1: optimal in 2.4 s, 198 augmentations, objective 10,525,305, checks ok
+2026-12-07 18:55:00  start road SSP rep 2
+2026-12-07 18:55:00  done  road SSP rep 2: optimal in 0.5 s, 138 augmentations, objective 10,525,305, checks ok
+2026-12-07 18:55:00  start road CS rep 2
+2026-12-07 18:55:03  done  road CS rep 2: optimal in 2.4 s, 198 augmentations, objective 10,525,305, checks ok
+2026-12-07 18:55:03  start road SSP rep 3
+2026-12-07 18:55:03  done  road SSP rep 3: optimal in 0.5 s, 138 augmentations, objective 10,525,305, checks ok
+2026-12-07 18:55:03  start road CS rep 3
+2026-12-07 18:55:06  done  road CS rep 3: optimal in 2.8 s, 198 augmentations, objective 10,525,305, checks ok
+2026-12-07 18:55:08  loaded goto: n=32,768 m=262,144 (read 0.0 s, build 0.0 s)
+2026-12-07 18:55:08  start goto SSP rep 1
+2026-12-07 19:32:47  done  goto SSP rep 1: optimal in 2258.6 s (37m38s), 190,128 augmentations, objective 9,642,706,442, checks ok
+2026-12-07 19:32:50  loaded goto: n=32,768 m=262,144 (read 0.1 s, build 0.0 s)
+2026-12-07 19:32:50  start goto CS rep 1
+2026-12-07 19:36:30  done  goto CS rep 1: optimal in 220.3 s (3m40s), 208,917 augmentations, objective 9,642,706,442, checks ok
+2026-12-07 19:36:30  start goto CS rep 2
+2026-12-07 19:39:42  done  goto CS rep 2: optimal in 191.4 s (3m11s), 208,917 augmentations, objective 9,642,706,442, checks ok
+2026-12-07 19:39:42  start goto CS rep 3
+2026-12-07 19:42:48  done  goto CS rep 3: optimal in 186.6 s (3m06s), 208,917 augmentations, objective 9,642,706,442, checks ok
+2026-12-07 19:42:55  loaded vision: n=1,949,698 m=11,520,153 (read 2.3 s, build 2.3 s)
+2026-12-07 19:42:55  start vision SSP rep 1
+2026-12-08 03:08:24  done  vision SSP rep 1: optimal in 26728.1 s (7h25m), 116,585 augmentations, objective 4,651,275,780, checks ok
+2026-12-08 03:08:31  loaded vision: n=1,949,698 m=11,520,153 (read 2.1 s, build 2.3 s)
+2026-12-08 03:08:31  start vision CS rep 1
+2026-12-08 06:56:13  done  vision CS rep 1: optimal in 13660.7 s (3h47m), 371,551 augmentations, objective 4,651,275,780, checks ok
+=== lane1 finished 2026-12-08 06:56:13

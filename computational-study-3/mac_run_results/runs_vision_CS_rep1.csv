@@ -1,0 +1,2 @@
+instance,algorithm,status,seconds,objective,artificial_flow,augmentations,sp_calls,sp_failed,nodes_permanent,arcs_examined,path_arcs,flow_augmented,phases,saturations,last_Delta,excess_left,capacity_ok,balance_ok,reduced_cost_ok,rep,read_seconds,build_seconds,finished_at,machine
+vision,CS,optimal,13660.704648874991,4651275780,0,371551,371551,0,23152342746,505588065413,18888898,13809961,18,309373,1,0,True,True,True,1,2.132366792007815,2.3342734170146286,2026-12-08 06:56:13,Abhis-Air.ingram.txstate.edu

@@ -1,0 +1,25 @@
+# This repository is public.
+
+# Datasets stay local (course convention); Data/SOURCES.md records their checksums.
+# vision.txt alone is 286 MB, over GitHub's 100 MB file limit.
+Data/*.txt
+
+# Older copies of the notebook, kept on the author's Mac only.
+previous_version_v1/
+Claude outputs/
+
+# Word lock files (the report is added when it is final).
+~$*
+
+# Run-time files written by run_on_mac.sh.
+mac_run_results/logs/*.pgid
+mac_run_results/progress/*.pid
+
+# Python build/cache artifacts
+__pycache__/
+*.py[cod]
+
+# Notebooks / editors / OS
+.ipynb_checkpoints/
+.vscode/
+.DS_Store

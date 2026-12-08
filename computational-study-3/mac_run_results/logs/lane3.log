@@ -1,0 +1,23 @@
+=== lane3 started 2026-12-07 18:54:53 on Abhis-Air.ingram.txstate.edu
+2026-12-07 18:54:55  loaded goto: n=32,768 m=262,144 (read 0.0 s, build 0.0 s)
+2026-12-07 18:54:55  start goto SSP rep 3
+2026-12-07 19:32:23  done  goto SSP rep 3: optimal in 2247.8 s (37m27s), 190,128 augmentations, objective 9,642,706,442, checks ok
+2026-12-07 19:32:24  OR-Tools grid5 ...
+2026-12-07 19:32:28  OR-Tools grid5: 1,905,522,954 (0.0 s)
+2026-12-07 19:32:28  OR-Tools griden ...
+2026-12-07 19:32:28  OR-Tools griden: 362,138,890 (0.0 s)
+2026-12-07 19:32:28  OR-Tools netgen3 ...
+2026-12-07 19:32:28  OR-Tools netgen3: 3,800,663 (0.0 s)
+2026-12-07 19:32:28  OR-Tools road ...
+2026-12-07 19:32:57  OR-Tools road: 10,525,305 (28.4 s)
+2026-12-07 19:32:57  OR-Tools goto ...
+2026-12-07 19:33:17  OR-Tools goto: 9,642,706,442 (20.2 s)
+2026-12-07 19:33:17  OR-Tools vision ...
+2026-12-07 19:37:14  OR-Tools vision: 4,651,275,780 (234.2 s)
+2026-12-07 19:37:21  loaded vision: n=1,949,698 m=11,520,153 (read 2.2 s, build 2.3 s)
+2026-12-07 19:37:21  start vision SSP rep 3
+2026-12-08 03:01:33  done  vision SSP rep 3: optimal in 26651.3 s (7h24m), 116,585 augmentations, objective 4,651,275,780, checks ok
+2026-12-08 03:01:43  loaded vision: n=1,949,698 m=11,520,153 (read 2.4 s, build 2.4 s)
+2026-12-08 03:01:43  start vision CS rep 3
+2026-12-08 06:51:25  done  vision CS rep 3: optimal in 13781.3 s (3h49m), 371,551 augmentations, objective 4,651,275,780, checks ok
+=== lane3 finished 2026-12-08 06:51:25
