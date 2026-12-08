@@ -29,7 +29,6 @@ projects by Abhimanyu Sharotry.
 | Notebook | Data |
 |---|---|
 | Computational Study 2 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/absharotry/mmie.7372.001.NetFlow-DyProg.fall26/blob/main/computational-study-2/computational_study_2.ipynb) | Reads the 14 `elist` files from your Google Drive; set the folder in its setup cell |
-| Computational Study 3 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/absharotry/mmie.7372.001.NetFlow-DyProg.fall26/blob/main/computational-study-3/CS3_MinCostFlow_SSP_vs_CapacityScaling.ipynb) | Reads the six DIMACS files from `MyDrive/NetFlow1/computational-study-3/Data/` on your Google Drive; runs every instance except `vision`, about 3 hours |
 | Final project [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/absharotry/mmie.7372.001.NetFlow-DyProg.fall26/blob/main/final-project-hmlv-quoting/hmlv_quoting.ipynb) | Clones this repository and downloads the benchmark files itself; Runtime > Run all, about 6 minutes |
 
 ## Setup (one environment for all projects)

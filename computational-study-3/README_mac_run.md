@@ -58,9 +58,9 @@ In `status`, the `checks` column says `ok` when the certificate passed and the o
 When the run is done, run the notebook on these results without solving again:
 
 ```bash
-CS3_RESULTS_DIR=mac_run_results CS3_ANALYSIS_ONLY=1 .venv/bin/python -m jupyter nbconvert --to notebook --execute --output CS3_MinCostFlow_SSP_vs_CapacityScaling_mac_run.ipynb CS3_MinCostFlow_SSP_vs_CapacityScaling.ipynb
+CS3_RESULTS_DIR=mac_run_results CS3_ANALYSIS_ONLY=1 .venv/bin/python -m jupyter nbconvert --to notebook --execute --inplace CS3_MinCostFlow_SSP_vs_CapacityScaling_mac_run.ipynb
 ```
 
-This needs `.venv/bin/python -m pip install jupyter matplotlib` first. It writes a new notebook and leaves the cloud-run notebook as it is; figures go to `mac_run_results/figures/`.
+This needs `.venv/bin/python -m pip install jupyter matplotlib` first. It reruns the notebook in place; figures go to `mac_run_results/figures/`.
 
 To run one piece by hand: `.venv/bin/python run_dataset.py goto SSP --rep 2`.

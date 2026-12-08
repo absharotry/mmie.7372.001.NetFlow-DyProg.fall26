@@ -5,8 +5,8 @@ Figure 9.9) and **capacity scaling** (CS; Section 10.2, Figure 10.1) on six DIMA
 instances. Every run goes to optimality with no time limit, and every result is checked with the
 reduced-cost optimality conditions and against Google OR-Tools.
 
-**Analysis:** [CS3_MinCostFlow_SSP_vs_CapacityScaling_mac_run.ipynb](CS3_MinCostFlow_SSP_vs_CapacityScaling_mac_run.ipynb),
-the notebook run on the final (Mac) results, with the discussion. The written report is added here when final.
+**Notebook:** [CS3_MinCostFlow_SSP_vs_CapacityScaling_mac_run.ipynb](CS3_MinCostFlow_SSP_vs_CapacityScaling_mac_run.ipynb),
+the method, code, results and discussion, run on the final (Mac) results. The written report is added here when final.
 
 ## Results
 
@@ -33,8 +33,7 @@ solver time only.
 
 | File | Contents |
 |---|---|
-| `CS3_MinCostFlow_SSP_vs_CapacityScaling.ipynb` | Colab notebook: method, book-style code, experiments and analysis ([open in Colab](https://colab.research.google.com/github/absharotry/mmie.7372.001.NetFlow-DyProg.fall26/blob/main/computational-study-3/CS3_MinCostFlow_SSP_vs_CapacityScaling.ipynb)) |
-| `CS3_MinCostFlow_SSP_vs_CapacityScaling_mac_run.ipynb` | the same notebook, run in analysis-only mode on `mac_run_results/` |
+| `CS3_MinCostFlow_SSP_vs_CapacityScaling_mac_run.ipynb` | the study notebook: method, book-style code, experiments, and the analysis of `mac_run_results/` |
 | `mcf_core.py` | algorithm code shared by the scripts: reader, residual network, SSP, CS, checks |
 | `run_dataset.py`, `run_on_mac.sh` | per-dataset runner and three-lane launcher used for the Mac run ([guide](README_mac_run.md)) |
 | `run_full_study.py` | single-driver runner used for the cloud run ([guide](README_full_run.md)) |
@@ -54,15 +53,14 @@ Python 3.9 or newer with NumPy, pandas, Numba and OR-Tools (`pip install numpy p
 add `matplotlib jupyter` for the notebook). The reported run used Python 3.12, NumPy 2.5, pandas 3.1,
 Numba 0.68 and OR-Tools 9.15.
 
-- **Colab:** put `Data/` on Google Drive at `MyDrive/NetFlow1/computational-study-3/Data/`, open the
-  notebook in Colab and choose Runtime → Run all. Colab runs every instance except `vision`, about
-  3 hours on a free runtime.
 - **Full study:** from this folder, `bash run_on_mac.sh` sets up a virtual environment and runs all six
   instances in three parallel lanes; it took 12 hours on the M2. [README_mac_run.md](README_mac_run.md)
   covers `status`, `stop` and resuming.
+- **Notebook:** with the data in `Data/`, running all cells solves every instance itself, one run after
+  another: about 36 hours at the Mac run's speed.
 - **Analysis only:** rerun the notebook on saved results without solving again:
 
   ```bash
   CS3_RESULTS_DIR=mac_run_results CS3_ANALYSIS_ONLY=1 python3 -m jupyter nbconvert --to notebook --execute \
-    --output CS3_MinCostFlow_SSP_vs_CapacityScaling_mac_run.ipynb CS3_MinCostFlow_SSP_vs_CapacityScaling.ipynb
+    --inplace CS3_MinCostFlow_SSP_vs_CapacityScaling_mac_run.ipynb
   ```
